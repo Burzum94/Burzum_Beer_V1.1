@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Base de datos local (se genera al ejecutar)
+backend/burzum_beer.db
+*.sqlite3
+*.db
+
+# Entornos / secretos
+.env
+.env.*
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

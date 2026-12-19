@@ -1,0 +1,90 @@
+# PROMPT MAESTRO: DESARROLLO Y ENLACE FULLSTACK BURZUM BEER
+
+## 🎯 OBJETIVO
+Actúa como un Arquitecto de Software Senior y Desarrollador Fullstack Python. Tu misión es evolucionar el prototipo CLI en memoria del proyecto GastroPub BURZUM BEER hacia una aplicación web Fullstack modular, persistente, probada y lista para producción.
+
+El proyecto actual consta de:
+1. Backend Python: Entidades Producto y Mesa, gestores de negocio (GestorInventario, GestorMesas), script main.py CLI y prueba_integracion.py.
+2. Frontend Web: Un sitio web interactivo en HTML5, CSS3 (variables y Grid/Flexbox) y JavaScript ES6+ Vanilla (en el repositorio burzum-beer_frontend).
+
+---
+
+## 🏗️ REQUERIMIENTOS TÉCNICOS POR FASES
+
+### FASE 1: Persistencia de Datos con SQLAlchemy (ORM) y SQLite / PostgreSQL
+1. Sustituye las estructuras de datos en memoria (dict/list) por un modelo ORM relacional usando SQLAlchemy 2.0+.
+2. Crea el módulo database.py para gestionar la conexión con la base de datos (usar sqlite:///./burzum_beer.db con soporte para claves foráneas PRAGMA foreign_keys=ON).
+3. Define las tablas relacionales en models_db.py:
+   - productos: id_producto (PK, int), nombre (str), precio (float), categoria (str), stock (float, en ml para cervezas o unidades para comida).
+   - mesas: id_mesa (PK, int), capacidad (int), ocupada (bool, default False).
+   - pedidos_mesa: id_pedido (PK, int, autoincrement), id_mesa (FK -> mesas.id_mesa), id_producto (FK -> productos.id_producto), nombre_producto (str), cantidad (float), subtotal (float).
+4. Implementa relaciones de SQLAlchemy (relationship) entre Mesa y PedidoMesa.
+5. Agrega una función seed_database() que cargue los productos y mesas iniciales (cervezas Spitfire, B-17 Stout, P-51 Mustang, alitas y hamburguesas) únicamente si las tablas están vacías.
+
+---
+
+### FASE 2: API RESTful con FastAPI y Pydantic
+1. Crea el servidor backend usando FastAPI en app/main.py o api.py.
+2. Habilita el middleware de CORS (CORSMiddleware) permitiendo peticiones GET, POST, PUT, DELETE desde cualquier origen (*) o http://localhost:5500 para conectar el frontend.
+3. Define esquemas de Pydantic v2 (schemas.py):
+   - ProductoSchema, ProductoCreate, MesaSchema, PedidoCreate, PedidoResponse, ReservaCreate.
+4. Implementa los siguientes Endpoints HTTP con respuestas estandarizadas en JSON y códigos de estado HTTP adecuados (200, 201, 400, 404):
+   - GET /api/productos ➔ Listar todos los productos en bodega.
+   - GET /api/productos/{id} ➔ Obtener detalle de un producto.
+   - POST /api/productos/{id}/reponer ➔ Sumar stock a un producto.
+   - GET /api/mesas ➔ Listar todas las mesas y su estado (ocupada).
+   - GET /api/mesas/libres ➔ Filtrar mesas disponibles.
+   - POST /api/mesas/{id}/ocupar ➔ Marcar mesa como ocupada.
+   - POST /api/mesas/{id}/pedidos ➔ Validar que la mesa esté ocupada y que haya stock suficiente, descontar el stock en ml/unidades en la BD y agregar el pedido. Si falla, retornar HTTP 400 Bad Request con el mensaje de error.
+   - POST /api/mesas/{id}/liberar ➔ Calcular total, eliminar la comanda activa y marcar la mesa como libre.
+   - POST /api/reservas ➔ Guardar reservas recibidas desde el formulario web.
+
+---
+
+### FASE 3: Integración Fullstack con Frontend (burzum-beer_frontend)
+1. Modifica el archivo JavaScript script.js del frontend para reemplazar el estado simulado por peticiones asíncronas async / await fetch() dirigidas a http://localhost:8000/api.
+2. Catálogo Dinámico: Al cargar la página, consultar GET /api/productos y renderizar la rejilla HTML del menú dinámicamente con los precios y el stock real.
+3. Filtros por Categoría: Mantener los botones de filtro (Cervezas, Comida, Promos) operando sobre los datos traídos de la API.
+4. Comanda / Carrito: Al presionar "Agregar a la comanda", enviar la petición POST /api/mesas/{id_mesa}/pedidos al servidor. Actualizar el modal de la comanda en tiempo real.
+5. Formulario de Reservas: Conectar el evento submit del formulario para enviar los datos a POST /api/reservas y mostrar la confirmación visual en el modal.
+
+---
+
+### FASE 4: Suite de Pruebas Automatizadas con pytest
+1. Crea la carpeta tests/ con los archivos test_inventario.py, test_mesas.py y test_api.py.
+2. Configura un fixture de pytest usando una base de datos SQLite en memoria (sqlite:///:memory:) o temporal para que las pruebas sean idempotentes e independientes.
+3. Escribe casos de prueba para:
+   - Verificación del descuento correcto de stock al hacer un pedido (ej. de 50,000 ml a 49,000 ml).
+   - Rechazo de pedidos en mesas libres (ValueError / HTTP 400).
+   - Rechazo de pedidos por stock insuficiente (ValueError / HTTP 400).
+   - Apertura, adición de consumos y cálculo exacto en la liberación de la mesa.
+   - Prueba end-to-end de los endpoints de FastAPI con httpx o TestClient.
+
+---
+
+## 📁 ESTRUCTURA DE ARCHIVOS ESPERADA
+
+burzum_beer_project/
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── database.py       # Conexión SQLAlchemy & Engine
+│   │   ├── models_db.py      # Entidades ORM (Productos, Mesas, Pedidos)
+│   │   ├── schemas.py        # Validadores Pydantic
+│   │   ├── crud.py           # Operaciones de base de datos
+│   │   └── main.py           # API FastAPI & Rutas
+│   ├── tests/
+│   │   ├── test_inventario.py
+│   │   ├── test_mesas.py
+│   │   └── test_api.py
+│   ├── requirements.txt      # fastapi, uvicorn, sqlalchemy, pydantic, pytest, httpx
+│   └── burzum_beer.db
+└── frontend/                 # Archivos de burzum-beer_frontend
+    ├── index.html
+    ├── styles.css
+    └── script.js             # Conectado a la API mediante fetch()
+
+---
+
+## 🚀 INSTRUCCIONES DE SALIDA
+Genera el código limpio, bien comentado, aplicando buenas prácticas PEP 8, separación de responsabilidades y manejo explícito de excepciones. Proporciona también las instrucciones exactas para ejecutar el servidor con uvicorn app.main:app --reload y correr la suite de pruebas con pytest.

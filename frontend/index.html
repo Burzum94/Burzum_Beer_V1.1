@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Burzum Beer - GastroPub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__overlay">
+      <p class="hero__eyebrow">GastroPub Artesanal</p>
+      <h1 class="hero__title">BURZUM BEER</h1>
+      <p class="hero__subtitle">Cerveza de autor. Fuego. Metal. Buen gusto.</p>
+      <a class="btn btn--primary" href="#menu">Ver el menú</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Barra de estado / mesa -->
+    <section class="panel section" id="panel-mesa">
+      <div class="section__header">
+        <h2>Panel de mesa</h2>
+        <p>Selecciona una mesa, ocúpala y arma la comanda.</p>
+      </div>
+      <div class="mesa-bar">
+        <label class="field">
+          <span>Mesa</span>
+          <select id="mesa-select" class="input">
+            <option value="">Cargando mesas...</option>
+          </select>
+        </label>
+        <div class="mesa-bar__actions">
+          <button id="btn-ocupar" class="btn btn--primary" type="button">Ocupar mesa</button>
+          <button id="btn-ver-comanda" class="btn btn--ghost" type="button">Ver comanda</button>
+          <button id="btn-liberar" class="btn btn--danger" type="button">Cerrar cuenta / Liberar</button>
+        </div>
+        <div id="mesa-estado" class="mesa-estado" aria-live="polite">
+          <span class="badge badge--muted">Sin mesa seleccionada</span>
+        </div>
+      </div>
+      <p id="global-feedback" class="feedback" aria-live="polite"></p>
+    </section>
+
+    <!-- Menú -->
+    <section class="section" id="menu">
+      <div class="section__header">
+        <h2>Nuestro menú</h2>
+        <p>Catálogo en tiempo real desde la bodega.</p>
+      </div>
+
+      <div class="filters" aria-label="Filtros de categoría">
+        <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
+        <button class="filter-btn" data-filter="cervezas" type="button">Cervezas</button>
+        <button class="filter-btn" data-filter="comida" type="button">Comida</button>
+        <button class="filter-btn" data-filter="promos" type="button">Promos</button>
+      </div>
+
+      <div id="menu-grid" class="menu-grid" aria-live="polite">
+        <p class="muted">Cargando productos...</p>
+      </div>
+    </section>
+
+    <!-- Reservas -->
+    <section class="section section--alt" id="reservas">
+      <div class="section__header">
+        <h2>Reserva tu mesa</h2>
+        <p>Asegura tu lugar en la próxima rodada.</p>
+      </div>
+
+      <form id="reserva-form" class="reserva-form" novalidate>
+        <label class="field">
+          <span>Nombre completo</span>
+          <input class="input" type="text" name="nombre" id="reserva-nombre" required maxlength="120" placeholder="Tu nombre" />
+        </label>
+        <label class="field">
+          <span>Teléfono</span>
+          <input class="input" type="tel" name="telefono" id="reserva-telefono" required maxlength="40" placeholder="300 000 0000" />
+        </label>
+        <label class="field">
+          <span>Fecha</span>
+          <input class="input" type="date" name="fecha" id="reserva-fecha" required />
+        </label>
+        <label class="field">
+          <span>Hora</span>
+          <input class="input" type="time" name="hora" id="reserva-hora" required />
+        </label>
+        <label class="field">
+          <span>Personas</span>
+          <input class="input" type="number" name="personas" id="reserva-personas" required min="1" max="50" value="2" />
+        </label>
+        <label class="field field--full">
+          <span>Notas (opcional)</span>
+          <textarea class="input input--textarea" name="notas" id="reserva-notas" maxlength="300" placeholder="Ej: cerca de la ventana"></textarea>
+        </label>
+        <div class="form-actions field--full">
+          <button class="btn btn--primary" type="submit">Confirmar reserva</button>
+          <p id="reserva-feedback" class="feedback" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal Comanda -->
+  <div id="modal-comanda" class="modal" aria-hidden="true">
+    <div class="modal__backdrop" id="modal-backdrop"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-comanda-title">
+      <div class="modal__header">
+        <h3 id="modal-comanda-title">Comanda</h3>
+        <button class="modal__close" id="modal-close" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p id="comanda-mesa-label" class="muted"></p>
+        <div id="comanda-items" class="comanda-items">
+          <p class="muted">No hay productos en la comanda.</p>
+        </div>
+        <div class="comanda-total">
+          <span>Total</span>
+          <strong id="comanda-total">$0.00</strong>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--ghost" id="modal-seguir" type="button">Seguir pidiendo</button>
+        <button class="btn btn--danger" id="modal-liberar" type="button">Cerrar cuenta / Liberar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación Reserva -->
+  <div id="modal-reserva" class="modal" aria-hidden="true">
+    <div class="modal__backdrop" id="reserva-backdrop"></div>
+    <div class="modal__dialog modal__dialog--sm" role="dialog" aria-modal="true" aria-labelledby="modal-reserva-title">
+      <div class="modal__header">
+        <h3 id="modal-reserva-title">Reserva confirmada</h3>
+        <button class="modal__close" id="reserva-close" type="button" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p id="reserva-confirmacion" class="confirmacion-text"></p>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--primary" id="reserva-ok" type="button">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 Burzum Beer GastroPub — Hecho con carácter.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
