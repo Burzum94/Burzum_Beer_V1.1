@@ -948,8 +948,8 @@ async function inicializar() {
     if (state.usuario) await cargarDatosPersonal();
   } catch (error) {
     console.error("Error al inicializar:", error);
-    setFeedback($("reserva-feedback"), "No se pudo conectar con la API (http://localhost:8000).", "feedback--error");
-    $("menu-grid").innerHTML = '<p class="muted">No fue posible cargar la carta. Inicia el backend y recarga la página.</p>';
+    setFeedback($("reserva-feedback"), "No se pudo conectar con la API de Burzum Beer.", "feedback--error");
+    $("menu-grid").innerHTML = '<p class="muted">No fue posible cargar la carta. Verifica la conexión con el servidor y recarga la página.</p>';
   }
 }
 

@@ -1,5 +1,5 @@
 from backend.app.main import app
-# Adaptador ASGI para PythonAnywhere WSGI
-from a2wsgi import WSGIMiddleware
+from a2wsgi import ASGIMiddleware
 
-application = WSGIMiddleware(app)
+# ASGIMiddleware envuelve la app FastAPI para que funcione en PythonAnywhere
+application = ASGIMiddleware(app)
