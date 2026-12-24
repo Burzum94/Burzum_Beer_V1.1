@@ -342,27 +342,6 @@ def liberar_mesa(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
-
-# Montar archivos estáticos del frontend al final de todo (para que no tape las rutas de /api)
-BASE_DIR = Path(__file__).resolve().parent.parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend"
-
-if FRONTEND_DIR.exists():
-    app.mount("/assets", StaticFiles(directory=str(FRONTEND_DIR / "assets")), name="assets")
-
-    @app.get("/", include_in_schema=False)
-    def serve_frontend_root():
-        return FileResponse(str(FRONTEND_DIR / "index.html"))
-
-    @app.get("/{full_path:path}", include_in_schema=False)
-    def serve_frontend(full_path: str):
-        if full_path.startswith("api") or full_path.startswith("docs") or full_path.startswith("redoc") or full_path.startswith("openapi.json"):
-            raise HTTPException(status_code=404, detail="No encontrado")
-        file_path = FRONTEND_DIR / full_path
-        if file_path.is_file():
-            return FileResponse(str(file_path))
-        return FileResponse(str(FRONTEND_DIR / "index.html"))
-
     return schemas.LiberarMesaResponse(
         id_mesa=mesa.id_mesa,
         total=total,
