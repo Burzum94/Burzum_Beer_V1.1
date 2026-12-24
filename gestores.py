@@ -207,3 +207,4 @@ class GestorMesas:
 
 
 """Nota: este módulo alinea el CLI antiguo con la capa de persistencia SQLAlchemy."""
+"""CREADO POR: BURZUM // Correo: lizcanogonzalo2010@gmail.com"""
