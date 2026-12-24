@@ -4,7 +4,7 @@
  * Personal: mesero (cola, mesas, comandas, reservas) y admin (+inventario, usuarios).
  */
 
-const API_BASE = "http://localhost:8000/api";
+const API_BASE = "/api";
 const TOKEN_KEY = "burzum_token";
 const CART_KEY = "burzum_carrito";
 
