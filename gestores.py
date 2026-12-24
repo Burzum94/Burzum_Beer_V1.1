@@ -17,14 +17,15 @@ BACKEND_DIR = ROOT_DIR / "backend"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app import crud, schemas  # noqa: E402
+from app import crud, migrate, schemas  # noqa: E402
 from app.database import Base, SessionLocal, engine  # noqa: E402
 from entidades import Mesa, Producto  # noqa: E402
 
 
 def _asegurar_bd() -> None:
-    """Crea tablas y carga semilla si hace falta."""
+    """Crea tablas, aplica migraciones y carga semilla si hace falta."""
     Base.metadata.create_all(bind=engine)
+    migrate.migrar_bd(engine)
     db = SessionLocal()
     try:
         crud.seed_database(db)

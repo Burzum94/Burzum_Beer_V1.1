@@ -1,10 +1,10 @@
 # Burzum Beer GastroPub
 
-Sistema de gestión para el GastroPub **Burzum Beer**. El proyecto incluye:
+Sistema de gestión para el GastroPub **Burzum Beer**: catálogo y pedidos de clientes, reservas con aprobación, comandas de sala, inventario y cuentas del personal, con identidad visual de metal, cerveza artesanal y fuego.
 
-- **Backend (API REST)**: FastAPI + SQLAlchemy 2.0 + SQLite (persistencia real).
-- **Frontend web**: HTML5, CSS3 y JavaScript (Vanilla) que consume la API.
-- **CLI legado (compatible)**: el menú original por consola (`main.py`) ahora usa la misma base de datos SQLite que la API.
+- **Backend (API REST)**: FastAPI + SQLAlchemy 2 + SQLite (persistencia real y migración automática).
+- **Frontend web**: HTML5, CSS3 y JavaScript (Vanilla), con ilustración original en `frontend/assets/hero-burzum.svg`.
+- **CLI legado (compatible)**: `main.py` usa la misma base de datos SQLite y conserva su funcionamiento.
 
 ## Estructura del proyecto
 
@@ -13,52 +13,57 @@ Burzum_Beer_Python/
 ├── backend/
 │   ├── app/
 │   │   ├── __init__.py
-│   │   ├── database.py       # Conexión SQLAlchemy (SQLite por defecto) y PRAGMA foreign_keys=ON
-│   │   ├── models_db.py      # Modelos ORM: Producto, Mesa, PedidoMesa, Reserva
-│   │   ├── schemas.py        # Esquemas Pydantic v2 (request/response)
+│   │   ├── database.py       # Conexión SQLAlchemy (SQLite) y PRAGMA foreign_keys=ON
+│   │   ├── models_db.py      # Usuario, Sesion, Producto, Mesa, PedidoMesa, Reserva,
+│   │   │                     # PedidoCliente, PedidoClienteItem
+│   │   ├── migrate.py        # Migración idempotente de columnas nuevas (ALTER TABLE)
+│   │   ├── schemas.py        # Esquemas Pydantic v2 (catálogo público sin stock)
+│   │   ├── security.py       # PBKDF2-HMAC-SHA256 + tokens opacos hasheados
+│   │   ├── auth.py           # Bearer, sesiones y dependencias por rol
 │   │   ├── crud.py           # Lógica de negocio + seed_database()
 │   │   └── main.py           # API FastAPI, CORS y endpoints
 │   ├── tests/
-│   │   ├── conftest.py       # Fixture BD SQLite en memoria (por prueba)
+│   │   ├── conftest.py       # BD SQLite en memoria por prueba (aislada de burzum_beer.db)
 │   │   ├── test_inventario.py
 │   │   ├── test_mesas.py
-│   │   └── test_api.py
+│   │   ├── test_api.py
+│   │   ├── test_auth.py
+│   │   ├── test_roles.py
+│   │   ├── test_reservas.py
+│   │   └── test_pedidos_cliente.py
 │   ├── requirements.txt
-│   └── burzum_beer.db        # (se genera automáticamente al iniciar el backend)
+│   └── burzum_beer.db        # Se crea/actualiza automáticamente al iniciar
 ├── frontend/
 │   ├── index.html
 │   ├── styles.css
-│   └── script.js             # Consume la API en http://localhost:8000/api
-├── main.py                   # CLI (usa la misma BD que la API)
+│   ├── script.js             # Consume http://localhost:8000/api
+│   └── assets/hero-burzum.svg
+├── main.py                   # CLI (misma BD que la API)
 ├── entidades.py              # Entidades de dominio (usadas por el CLI)
-├── gestores.py               # Adaptador CLI -> capa SQLAlchemy (compatibilidad)
+├── gestores.py               # Adaptador CLI -> capa SQLAlchemy
 ├── README.md
 └── .gitignore
 ```
 
-> Nota: los archivos `*_legacy.py` conservan el prototipo original solo como referencia histórica.
+> Los archivos `*_legacy.py` conservan el prototipo original solo como referencia histórica.
 
 ## Requisitos
 
-- **Python 3.10+** (recomendado 3.11/3.12). Verifica con `python --version`.
+- **Python 3.10+** (recomendado 3.11/3.12).
 - **pip** (incluido con Python).
 - Un navegador web moderno.
-- (Opcional, para servir el frontend) la extensión **Live Server** de VS Code, o cualquier servidor estático.
+- (Opcional) **Live Server** de VS Code o cualquier servidor estático.
 
-No se requiere instalar ninguna base de datos externa: el proyecto usa **SQLite** y crea el archivo `backend/burzum_beer.db` automáticamente.
+No se requiere base de datos externa: se usa **SQLite** y `backend/burzum_beer.db` se crea y migra automáticamente. No se añadieron dependencias de terceros nuevas.
 
 ## Paso a paso para ejecutar en cualquier computadora
 
 ### 1) Obtener el proyecto
 
-Clona el repositorio o copia la carpeta del proyecto a la máquina:
-
 ```bash
 git clone <URL_DEL_REPOSITORIO>
 cd Burzum_Beer_Python
 ```
-
-(Si recibiste la carpeta comprimida, descomprímela y abre una terminal dentro de `Burzum_Beer_Python`).
 
 ### 2) Crear y activar un entorno virtual (recomendado)
 
@@ -80,7 +85,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-> Si PowerShell bloquea la activación, ejecuta una sola vez: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y vuelve a activar.
+> Si PowerShell bloquea la activación: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 ### 3) Instalar dependencias del backend
 
@@ -90,82 +95,125 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Esto instala: `fastapi`, `uvicorn`, `sqlalchemy`, `pydantic`, `pytest`, `httpx`.
-
 ### 4) Iniciar el servidor de la API
 
-Desde la carpeta `backend` (con el entorno virtual activo):
+Desde `backend` (con el entorno virtual activo):
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-- API disponible en: `http://localhost:8000`
-- Documentación interactiva (Swagger): `http://localhost:8000/docs`
-- Al iniciar, se crean las tablas y se cargan los datos iniciales (productos y mesas) automáticamente si la BD está vacía.
-
-> Deja esta terminal abierta mientras usas la aplicación.
+- API: `http://localhost:8000`
+- Swagger: `http://localhost:8000/docs`
+- Al arrancar crea tablas, aplica migraciones y carga datos semilla solo si las tablas están vacías.
 
 ### 5) Abrir el frontend web
 
-El frontend es estático y se conecta a `http://localhost:8000/api`.
+El frontend es estático y apunta a `http://localhost:8000/api`.
 
-**Opción A (recomendada) — VS Code + Live Server:**
-1. Abre la carpeta del proyecto en VS Code.
-2. Instala la extensión “Live Server” (si no la tienes).
-3. Clic derecho sobre `frontend/index.html` → **“Open with Live Server”**.
-4. Se abrirá en el navegador (normalmente `http://127.0.0.1:5500/frontend/index.html` o `http://localhost:5500`).
+**Opción A (recomendada) — Live Server:** clic derecho sobre `frontend/index.html` → **“Open with Live Server”**.
 
-**Opción B — servidor estático con Python (sin extensiones):**
-En una **segunda terminal** (en la raíz del proyecto):
+**Opción B — servidor estático con Python:**
 ```bash
 cd frontend
 python -m http.server 5500
 ```
-Luego abre en el navegador: `http://localhost:5500`.
+Abre `http://localhost:5500`.
 
-**Opción C — abrir el archivo directamente:**
-Haz doble clic en `frontend/index.html`. (Funciona en la mayoría de los casos; si el navegador restringe el origen, usa la opción A o B).
+**Opción C** — doble clic en `frontend/index.html`.
 
 ### 6) (Opcional) Usar el CLI por consola
 
-El CLI original sigue funcionando y comparte la misma base de datos que la API/web.
-En otra terminal, desde la **raíz** del proyecto (con el venv activo):
-
-```bash
-python main.py
-```
+Desde la raíz del proyecto: `python main.py`. Comparte BD con la API; los cambios son aditivos y no rompen el CLI.
 
 ### 7) (Opcional) Ejecutar la suite de pruebas
 
-Desde la carpeta `backend`:
-
 ```bash
 cd backend
-pytest
+python -m pytest -v
 ```
 
-Las pruebas usan una base de datos SQLite en memoria, son independientes y no modifican `burzum_beer.db`.
+Las pruebas usan una BD SQLite en memoria por test y **no modifican** `backend/burzum_beer.db`.
+
+## Cuentas iniciales y variables de entorno
+
+La primera vez que se inicializa la BD (si la tabla `usuarios` está vacía) se crean dos cuentas con contraseñas hasheadas con PBKDF2-HMAC-SHA256:
+
+| Usuario | Contraseña | Rol |
+|---|---|---|
+| `admin` | `burzum2026` | `admin` |
+| `mesero` | `burzum2026` | `mesero` |
+
+Se pueden personalizar antes del primer arranque mediante variables de entorno:
+
+```powershell
+$env:ADMIN_USER = "jefe"
+$env:ADMIN_PASSWORD = "claveLarga"
+$env:MESERO_USER = "camarero"
+$env:MESERO_PASSWORD = "otraClave"
+$env:DATABASE_URL = "sqlite:///C:/ruta/otra_bd.db"
+```
+
+El login (`POST /api/auth/login`) devuelve un token Bearer con vigencia de 8 horas. El token se guarda en `localStorage` y se revoca con `POST /api/auth/logout` (también se desecha automáticamente si expira). El admin puede crear más cuentas desde la pestaña «Usuarios».
+
+## Permisos por rol
+
+| Acción | Cliente (sin sesión) | Mesero | Admin |
+|---|:---:|:---:|:---:|
+| Ver catálogo (sin cifras de stock) | ✅ | ✅ | ✅ |
+| Consultar stock (`GET /api/stock`, cola / inventario) | ❌ | ✅ (solo lectura) | ✅ |
+| Reponer stock / inventario | ❌ | ❌ | ✅ |
+| Armar carrito y enviar pedido | ✅ | — | — |
+| Consultar estado de pedido o reserva por código | ✅ | ✅ | ✅ |
+| **Reservar una mesa** (`POST /api/reservas`) | ✅ | ❌ `403` | ❌ `403` |
+| Tomar pedidos de la cola / comandas a mesa | ❌ | ✅ | ✅ |
+| Habilitar/deshabilitar mesa y cerrar cuenta con total | ❌ | ✅ | ✅ |
+| Aprobar o rechazar reservas | ❌ | ✅ | ✅ |
+| Gestionar usuarios | ❌ | ❌ | ✅ |
+
+**Privacidad de stock:** `GET /api/productos` y `GET /api/productos/{id}` nunca incluyen el campo `stock`. Si el cliente pide más de lo disponible, recibe `400` con `No hay suficiente stock para '<nombre>'.` **sin revelar la cantidad disponible**. El precio y el total siempre se calculan en el servidor, y el stock se descuenta de forma atómica al enviar el pedido; cancelar un pedido devuelve el stock.
+
+**Carrito del cliente:** persiste en `localStorage` y se muestra como un ticket; no muestra existencias. El mesero consulta existencias únicamente en la «Cola de pedidos» (`GET /api/stock`), sin controles de reposición.
 
 ## Endpoints principales
 
-- `GET  /api/productos` — listar productos
-- `GET  /api/productos/{id}` — detalle de producto
-- `POST /api/productos/{id}/reponer` — reponer stock (`{"cantidad": <n>}`)
-- `GET  /api/mesas` — listar mesas
-- `GET  /api/mesas/libres` — mesas disponibles
-- `POST /api/mesas/{id}/ocupar` — ocupar mesa
-- `POST /api/mesas/{id}/pedidos` — agregar pedido (`{"id_producto": <id>, "cantidad": <n>}`)
-- `POST /api/mesas/{id}/liberar` — cerrar cuenta y liberar mesa
-- `POST /api/reservas` — crear reserva
+**Auth**
+- `POST /api/auth/login` — usuario y contraseña → token Bearer
+- `POST /api/auth/logout` — revoca la sesión ( Bearer )
+- `GET /api/auth/me` — usuario autenticado (personal)
+- `GET /api/auth/usuarios`, `POST /api/auth/usuarios` — solo admin
+
+**Catálogo e inventario**
+- `GET /api/productos` — catálogo público sin stock
+- `GET /api/productos/{id}` — detalle público sin stock
+- `GET /api/stock` — stock para mesero y admin ( Bearer )
+- `POST /api/productos/{id}/reponer` — reponer (`{"cantidad": <n>}`), solo admin
+
+**Mesas y comandas (mesero / admin)**
+- `GET /api/mesas`, `GET /api/mesas/libres`
+- `POST /api/mesas/{id}/ocupar`
+- `POST /api/mesas/{id}/pedidos` — `{"id_producto": <id>, "cantidad": <n>}`
+- `POST /api/mesas/{id}/liberar` — calcula total, borra comanda y libera mesa
+
+**Pedidos del carrito**
+- `POST /api/pedidos-cliente` — exclusivo de clientes; valida y descuenta stock
+- `GET /api/pedidos-cliente` — cola para personal
+- `GET /api/pedidos-cliente/{codigo}` — consulta pública de estado
+- `PATCH /api/pedidos-cliente/{id}/estado` — `en_preparacion`, `entregado`, `cancelado` (personal)
+
+**Reservas**
+- `POST /api/reservas` — exclusivo de clientes; crea en estado `pendiente`
+- `GET /api/reservas` — listado para personal (filtros `estado`, `fecha`)
+- `GET /api/reservas/{codigo}` — consulta pública de estado
+- `PATCH /api/reservas/{id}/estado` — `aceptada` o `rechazada` (mesero / admin), con control de conflicto de mesa + fecha + hora
 
 ## Solución de problemas
 
-- **`ModuleNotFoundError: No module named 'fastapi'`**: activa el entorno virtual y ejecuta `python -m pip install -r backend/requirements.txt`.
-- **El frontend muestra “No se pudo conectar con la API”**: verifica que el backend esté corriendo en `http://localhost:8000` (paso 4) y que no haya otro proceso usando el puerto 8000.
-- **Puerto 8000 ocupado**: inicia en otro puerto `uvicorn app.main:app --reload --port 8001` y cambia `API_BASE` en `frontend/script.js`.
+- **`ModuleNotFoundError: No module named 'fastapi'`**: activa el venv y ejecuta `python -m pip install -r backend/requirements.txt`.
+- **El frontend muestra “No se pudo conectar con la API”**: verifica que el backend esté corriendo en `http://localhost:8000` y que no haya otro proceso en ese puerto.
+- **Puerto 8000 ocupado**: `uvicorn app.main:app --reload --port 8001` y cambia `API_BASE` en `frontend/script.js`.
 - **Resetear la base de datos**: detén el servidor, borra `backend/burzum_beer.db` y vuelve a iniciar; el seed se regenerará solo.
-- **PowerShell no permite activar el venv**: ejecuta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- **PowerShell no permite activar el venv**: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 ## Autor
 

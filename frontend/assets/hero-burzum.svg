@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Grifo de hierro y jarra de cerveza artesanal entre brasas">
+  <defs>
+    <radialGradient id="fondo" cx="72%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#5a2c12"/>
+      <stop offset="35%" stop-color="#2c1a10"/>
+      <stop offset="75%" stop-color="#120e0c"/>
+      <stop offset="100%" stop-color="#090807"/>
+    </radialGradient>
+    <linearGradient id="hierro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b6258"/>
+      <stop offset="35%" stop-color="#332f2b"/>
+      <stop offset="70%" stop-color="#1a1816"/>
+      <stop offset="100%" stop-color="#48413a"/>
+    </linearGradient>
+    <linearGradient id="laton" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8a5a24"/>
+      <stop offset="30%" stop-color="#e0a84f"/>
+      <stop offset="60%" stop-color="#a86b2b"/>
+      <stop offset="100%" stop-color="#5e3a16"/>
+    </linearGradient>
+    <linearGradient id="cerveza" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0b95d"/>
+      <stop offset="18%" stop-color="#b96a1f"/>
+      <stop offset="55%" stop-color="#5b2c0c"/>
+      <stop offset="100%" stop-color="#1e0e06"/>
+    </linearGradient>
+    <linearGradient id="espuma" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff4dc"/>
+      <stop offset="60%" stop-color="#e8cfa3"/>
+      <stop offset="100%" stop-color="#c9a46e"/>
+    </linearGradient>
+    <radialGradient id="brasa" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff9d3b" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#d9481b" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#7a1d0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="madera" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a2417"/>
+      <stop offset="45%" stop-color="#24160e"/>
+      <stop offset="100%" stop-color="#120b07"/>
+    </linearGradient>
+    <filter id="grano" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="ruido"/>
+      <feColorMatrix in="ruido" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="overlay"/>
+    </filter>
+    <filter id="resplandor" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#fondo)"/>
+
+  <!-- Resplandor de brasas -->
+  <ellipse cx="1200" cy="690" rx="430" ry="230" fill="url(#brasa)" filter="url(#resplandor)"/>
+  <ellipse cx="980" cy="770" rx="260" ry="110" fill="url(#brasa)" opacity="0.65"/>
+
+  <!-- Sello forjado al fondo -->
+  <g transform="translate(1190 400)" opacity="0.55">
+    <circle r="270" fill="none" stroke="#7b4c22" stroke-width="3" stroke-dasharray="14 10"/>
+    <circle r="245" fill="none" stroke="#a96b30" stroke-width="1.5" opacity="0.7"/>
+    <circle r="205" fill="none" stroke="#593518" stroke-width="10" stroke-dasharray="4 18"/>
+    <path d="M0 -170 L24 -60 L150 -60 L46 12 L86 128 L0 58 L-86 128 L-46 12 L-150 -60 L-24 -60 Z"
+          fill="none" stroke="#c47a2c" stroke-width="3" opacity="0.6"/>
+    <path d="M-180 0 L180 0 M0 -180 L0 180" stroke="#7b4c22" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- Llamas estilizadas detrás de la barra -->
+  <g opacity="0.55" filter="url(#resplandor)">
+    <path d="M880 760 C860 690 910 660 900 595 C945 645 960 690 940 760 Z" fill="#d9481b"/>
+    <path d="M930 760 C920 710 955 680 950 630 C990 680 995 720 980 760 Z" fill="#f08a2c"/>
+    <path d="M1420 760 C1400 680 1445 650 1435 580 C1485 640 1495 700 1475 760 Z" fill="#d9481b"/>
+    <path d="M1470 760 C1465 705 1495 680 1490 635 C1525 680 1530 720 1515 760 Z" fill="#f08a2c"/>
+  </g>
+
+  <!-- Grifo de hierro -->
+  <g transform="translate(1190 0)">
+    <!-- Cañería vertical -->
+    <rect x="-20" y="0" width="40" height="365" fill="url(#hierro)" stroke="#0e0c0b" stroke-width="3"/>
+    <rect x="-28" y="120" width="56" height="18" rx="3" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+    <rect x="-28" y="285" width="56" height="18" rx="3" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+    <circle cx="0" cy="345" r="34" fill="url(#hierro)" stroke="#0e0c0b" stroke-width="3"/>
+    <circle cx="0" cy="345" r="22" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+
+    <!-- Cuerpo del grifo -->
+    <path d="M-52 345 L52 345 L52 442 L-52 442 Z" fill="url(#hierro)" stroke="#0c0a09" stroke-width="4"/>
+    <rect x="-58" y="338" width="116" height="18" rx="4" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+    <rect x="-38" y="438" width="76" height="20" rx="4" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+    <!-- Pico -->
+    <path d="M-16 458 L16 458 L12 520 L-12 520 Z" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+
+    <!-- Mango forjado con hacha/runa -->
+    <g transform="translate(0 250)">
+      <rect x="-12" y="-150" width="24" height="170" rx="6" fill="url(#hierro)" stroke="#0b0908" stroke-width="3"/>
+      <path d="M-12 -110 L12 -110" stroke="#a96b30" stroke-width="3"/>
+      <path d="M-12 -92 L12 -92" stroke="#a96b30" stroke-width="3"/>
+      <path d="M0 -250 L58 -205 L34 -130 L0 -155 L-34 -130 L-58 -205 Z"
+            fill="url(#hierro)" stroke="#0b0908" stroke-width="4"/>
+      <path d="M0 -232 L38 -198 L22 -148 L0 -168 L-22 -148 L-38 -198 Z"
+            fill="none" stroke="#c47a2c" stroke-width="2.5"/>
+      <circle cx="0" cy="-192" r="10" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+    </g>
+    <!-- Remaches -->
+    <g fill="#c79a58"><circle cx="-38" cy="390" r="4"/><circle cx="38" cy="390" r="4"/></g>
+  </g>
+
+  <!-- Chorro de cerveza -->
+  <path d="M1180 520 C1178 580 1176 610 1178 655 L1202 655 C1204 610 1202 580 1200 520 Z"
+        fill="url(#cerveza)" opacity="0.95"/>
+
+  <!-- Jarra de cerveza -->
+  <g transform="translate(1060 620)">
+    <!-- Asa -->
+    <path d="M175 45 C240 35 245 170 175 180" fill="none" stroke="url(#laton)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M175 45 C240 35 245 170 175 180" fill="none" stroke="#3a230e" stroke-width="2"/>
+    <!-- Cuerpo -->
+    <path d="M12 30 L180 30 L168 218 Q96 232 24 218 Z" fill="url(#cerveza)" stroke="#120a06" stroke-width="5"/>
+    <!-- Facets / muescas -->
+    <g stroke="#e8a84d" stroke-opacity="0.22" stroke-width="2">
+      <path d="M40 55 L48 210"/><path d="M72 55 L76 215"/><path d="M104 55 L104 216"/><path d="M136 55 L132 215"/>
+    </g>
+    <!-- Espuma -->
+    <path d="M8 32 Q30 0 55 22 Q78 -8 105 18 Q132 -6 155 20 Q182 2 184 34 Q150 52 96 50 Q42 52 8 32 Z"
+          fill="url(#espuma)" stroke="#9b7645" stroke-width="2"/>
+    <circle cx="48" cy="18" r="8" fill="#fff6e2" opacity="0.8"/>
+    <circle cx="112" cy="12" r="10" fill="#fff6e2" opacity="0.7"/>
+    <!-- Aro inferior -->
+    <path d="M24 212 Q96 228 168 212" fill="none" stroke="url(#laton)" stroke-width="8"/>
+    <!-- Emblema en la jarra -->
+    <path d="M96 100 L108 132 L140 132 L114 152 L124 184 L96 164 L68 184 L78 152 L52 132 L84 132 Z"
+          fill="none" stroke="#e6b56a" stroke-width="2.5" opacity="0.7"/>
+  </g>
+
+  <!-- Barra de madera -->
+  <path d="M0 780 L1600 780 L1600 900 L0 900 Z" fill="url(#madera)"/>
+  <path d="M0 780 L1600 780" stroke="#a96b30" stroke-width="4" opacity="0.8"/>
+  <g stroke="#0f0906" stroke-width="2" opacity="0.7">
+    <path d="M0 830 L1600 830"/><path d="M0 875 L1600 875"/>
+  </g>
+  <g fill="#7a5a34" opacity="0.8">
+    <circle cx="140" cy="805" r="4"/><circle cx="540" cy="805" r="4"/><circle cx="940" cy="805" r="4"/><circle cx="1340" cy="805" r="4"/>
+  </g>
+
+  <!-- Chispas y brasas flotantes -->
+  <g fill="#ffb45c" opacity="0.85">
+    <circle cx="860" cy="520" r="2.5"/><circle cx="910" cy="430" r="2"/><circle cx="1010" cy="360" r="3"/>
+    <circle cx="1330" cy="300" r="2"/><circle cx="1390" cy="470" r="2.5"/><circle cx="1510" cy="560" r="2"/>
+    <circle cx="790" cy="610" r="2"/><circle cx="1250" cy="680" r="3"/><circle cx="1100" cy="590" r="2"/>
+  </g>
+
+  <!-- Textura de grano global -->
+  <rect width="1600" height="900" fill="#000" opacity="0.06" filter="url(#grano)"/>
+  <!-- Sombra izquierda para legibilidad del título -->
+  <rect width="950" height="900" fill="url(#fondo)" opacity="0.35"/>
+</svg>

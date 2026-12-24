@@ -39,7 +39,8 @@ def test_rechazo_por_stock_insuficiente(db_session):
         )
         assert False, "Se esperaba ValueError por stock insuficiente"
     except ValueError as exc:
-        assert "Stock insuficiente" in str(exc)
+        assert "No hay suficiente stock" in str(exc)
+        assert "50000" not in str(exc)
 
     # El stock no debe haberse modificado.
     producto = crud.obtener_producto(db_session, 1)
