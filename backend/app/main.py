@@ -327,12 +327,6 @@ if FRONTEND_DIR.exists():
             return FileResponse(str(file_path))
         return FileResponse(str(FRONTEND_DIR / "index.html"))
 
-    return schemas.PedidoConMesaResponse(
-        mensaje="Pedido registrado correctamente.",
-        pedido=schemas.PedidoResponse.model_validate(nuevo_pedido),
-        stock_restante=stock_restante,
-    )
-
 
 @app.post("/api/mesas/{mesa_id}/liberar", response_model=schemas.LiberarMesaResponse, tags=["mesas"])
 def liberar_mesa(
