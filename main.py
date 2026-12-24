@@ -136,3 +136,5 @@ def ejecutar_sistema() -> None:
 
 if __name__ == "__main__":
     ejecutar_sistema()
+
+"""CREADO POR: BURZUM // Correo: lizcanogonzalo2010@gmail.com"""
