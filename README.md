@@ -61,7 +61,7 @@ No se requiere base de datos externa: se usa **SQLite** y `backend/burzum_beer.d
 ### 1) Obtener el proyecto
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/Burzum94/Burzum_Beer_V1.1
 cd Burzum_Beer_Python
 ```
 
