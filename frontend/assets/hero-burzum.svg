@@ -1,157 +1,156 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Grifo de hierro y jarra de cerveza artesanal entre brasas">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Hangar de aviación con silueta de avión, instrumentos y luz ámbar">
   <defs>
-    <radialGradient id="fondo" cx="72%" cy="42%" r="72%">
-      <stop offset="0%" stop-color="#5a2c12"/>
-      <stop offset="35%" stop-color="#2c1a10"/>
-      <stop offset="75%" stop-color="#120e0c"/>
-      <stop offset="100%" stop-color="#090807"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141816"/>
+      <stop offset="55%" stop-color="#1a211c"/>
+      <stop offset="100%" stop-color="#0d100e"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8a8f86"/>
+      <stop offset="30%" stop-color="#4a5248"/>
+      <stop offset="60%" stop-color="#2a3129"/>
+      <stop offset="100%" stop-color="#6d7668"/>
+    </linearGradient>
+    <linearGradient id="olive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6f7f5f"/>
+      <stop offset="100%" stop-color="#3d4738"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3bf6a"/>
+      <stop offset="100%" stop-color="#a06a1f"/>
+    </linearGradient>
+    <radialGradient id="hangarGlow" cx="68%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#d4a24a" stop-opacity="0.55"/>
+      <stop offset="35%" stop-color="#8a5a1f" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="hierro" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6b6258"/>
-      <stop offset="35%" stop-color="#332f2b"/>
-      <stop offset="70%" stop-color="#1a1816"/>
-      <stop offset="100%" stop-color="#48413a"/>
-    </linearGradient>
-    <linearGradient id="laton" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8a5a24"/>
-      <stop offset="30%" stop-color="#e0a84f"/>
-      <stop offset="60%" stop-color="#a86b2b"/>
-      <stop offset="100%" stop-color="#5e3a16"/>
-    </linearGradient>
-    <linearGradient id="cerveza" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f0b95d"/>
-      <stop offset="18%" stop-color="#b96a1f"/>
-      <stop offset="55%" stop-color="#5b2c0c"/>
-      <stop offset="100%" stop-color="#1e0e06"/>
-    </linearGradient>
-    <linearGradient id="espuma" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff4dc"/>
-      <stop offset="60%" stop-color="#e8cfa3"/>
-      <stop offset="100%" stop-color="#c9a46e"/>
-    </linearGradient>
-    <radialGradient id="brasa" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ff9d3b" stop-opacity="0.9"/>
-      <stop offset="45%" stop-color="#d9481b" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#7a1d0b" stop-opacity="0"/>
+    <radialGradient id="vign" cx="50%" cy="50%" r="70%">
+      <stop offset="40%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.75"/>
     </radialGradient>
-    <linearGradient id="madera" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3a2417"/>
-      <stop offset="45%" stop-color="#24160e"/>
-      <stop offset="100%" stop-color="#120b07"/>
-    </linearGradient>
-    <filter id="grano" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" seed="7" result="ruido"/>
-      <feColorMatrix in="ruido" type="saturate" values="0"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+    <pattern id="rivets" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="2" fill="#7a8476" opacity="0.35"/>
+      <circle cx="70" cy="60" r="1.5" fill="#7a8476" opacity="0.25"/>
+      <circle cx="100" cy="20" r="1.5" fill="#7a8476" opacity="0.2"/>
+    </pattern>
+    <pattern id="grid" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0 L0 0 0 80" fill="none" stroke="#8fa07a" stroke-width="0.6" opacity="0.12"/>
+      <path d="M40 0 L40 80 M0 40 L80 40" fill="none" stroke="#8fa07a" stroke-width="0.3" opacity="0.08"/>
+    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="11" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.10"/></feComponentTransfer>
       <feBlend in="SourceGraphic" mode="overlay"/>
     </filter>
-    <filter id="resplandor" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="24" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
 
-  <rect width="1600" height="900" fill="url(#fondo)"/>
+  <!-- Base -->
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
 
-  <!-- Resplandor de brasas -->
-  <ellipse cx="1200" cy="690" rx="430" ry="230" fill="url(#brasa)" filter="url(#resplandor)"/>
-  <ellipse cx="980" cy="770" rx="260" ry="110" fill="url(#brasa)" opacity="0.65"/>
-
-  <!-- Sello forjado al fondo -->
-  <g transform="translate(1190 400)" opacity="0.55">
-    <circle r="270" fill="none" stroke="#7b4c22" stroke-width="3" stroke-dasharray="14 10"/>
-    <circle r="245" fill="none" stroke="#a96b30" stroke-width="1.5" opacity="0.7"/>
-    <circle r="205" fill="none" stroke="#593518" stroke-width="10" stroke-dasharray="4 18"/>
-    <path d="M0 -170 L24 -60 L150 -60 L46 12 L86 128 L0 58 L-86 128 L-46 12 L-150 -60 L-24 -60 Z"
-          fill="none" stroke="#c47a2c" stroke-width="3" opacity="0.6"/>
-    <path d="M-180 0 L180 0 M0 -180 L0 180" stroke="#7b4c22" stroke-width="1" opacity="0.5"/>
+  <!-- Hangar structure -->
+  <g opacity="0.55" stroke="#7f8a78" fill="none">
+    <path d="M0 620 L420 260 L1180 260 L1600 520" stroke-width="2"/>
+    <path d="M420 260 L420 900 M1180 260 L1180 900" stroke-width="1.5"/>
+    <path d="M420 260 L800 120 L1180 260" stroke-width="2.5"/>
+    <path d="M800 120 L800 900" stroke-width="1" opacity="0.5"/>
+    <!-- trusses -->
+    <path d="M500 260 L500 760 M620 260 L620 760 M740 260 L740 760 M860 260 L860 760 M980 260 L980 760 M1100 260 L1100 760" stroke-width="0.8" opacity="0.35"/>
+    <path d="M420 360 L1180 360 M420 470 L1180 470 M420 580 L1180 580" stroke-width="0.8" opacity="0.25"/>
+    <path d="M500 360 L620 470 L740 360 L860 470 L980 360 L1100 470 L1180 400" stroke-width="0.8" opacity="0.25"/>
   </g>
 
-  <!-- Llamas estilizadas detrás de la barra -->
-  <g opacity="0.55" filter="url(#resplandor)">
-    <path d="M880 760 C860 690 910 660 900 595 C945 645 960 690 940 760 Z" fill="#d9481b"/>
-    <path d="M930 760 C920 710 955 680 950 630 C990 680 995 720 980 760 Z" fill="#f08a2c"/>
-    <path d="M1420 760 C1400 680 1445 650 1435 580 C1485 640 1495 700 1475 760 Z" fill="#d9481b"/>
-    <path d="M1470 760 C1465 705 1495 680 1490 635 C1525 680 1530 720 1515 760 Z" fill="#f08a2c"/>
+  <!-- Hangar opening glow -->
+  <ellipse cx="1050" cy="560" rx="520" ry="260" fill="url(#hangarGlow)"/>
+  <rect x="700" y="320" width="900" height="460" fill="#c48a35" opacity="0.03"/>
+
+  <!-- Aircraft silhouette (WWII fighter, side/profile suggestion) -->
+  <g transform="translate(980 520) scale(1.05)" fill="#1a1f1a" stroke="#7f8a78" stroke-width="2.2" stroke-linejoin="round">
+    <!-- fuselage -->
+    <path d="M-420 40 L-260 20 L-80 -10 L180 -30 L360 -10 L430 10 L470 30 L430 55 L320 70 L120 78 L-120 72 L-340 70 L-420 55 Z" fill="#232a24"/>
+    <!-- cockpit -->
+    <path d="M120 -28 L220 -55 L320 -38 L300 -18 Z" fill="#2f3a30" stroke="#9aa594"/>
+    <path d="M150 -25 L215 -46 L285 -35 L280 -20 Z" fill="#6f7f5f" opacity="0.25"/>
+    <!-- tail -->
+    <path d="M-340 60 L-430 -70 L-360 -70 L-240 10 Z" fill="#202720"/>
+    <path d="M-420 -60 L-470 -40 L-470 -75 L-360 -75 Z" fill="#202720"/>
+    <!-- wing -->
+    <path d="M-40 30 L120 -5 L260 40 L180 65 L-20 70 Z" fill="#1f261f" opacity="0.95"/>
+    <!-- prop / nose -->
+    <ellipse cx="455" cy="28" rx="18" ry="18" fill="#2e362d" stroke="#a2ab98"/>
+    <ellipse cx="455" cy="28" rx="6" ry="52" fill="#55604f" opacity="0.5"/>
+    <ellipse cx="455" cy="28" rx="52" ry="6" fill="#55604f" opacity="0.5"/>
+    <!-- landing gear hint -->
+    <path d="M120 78 L100 140 L140 140 Z" fill="none" stroke="#7f8a78" stroke-width="3"/>
+    <circle cx="120" cy="150" r="18" fill="#1a1f1a" stroke="#8a8f86" stroke-width="3"/>
+    <circle cx="120" cy="150" r="7" fill="#3d4738"/>
+    <!-- markings -->
+    <circle cx="60" cy="35" r="26" fill="none" stroke="#8a947f" stroke-width="2" opacity="0.7"/>
+    <circle cx="60" cy="35" r="18" fill="none" stroke="#8a947f" stroke-width="1.5" opacity="0.6"/>
+    <circle cx="60" cy="35" r="6" fill="#6f7f5f" opacity="0.5"/>
+    <path d="M-170 35 L-110 35 M-140 10 L-140 60" stroke="#c89b3c" stroke-width="2" opacity="0.5"/>
   </g>
 
-  <!-- Grifo de hierro -->
-  <g transform="translate(1190 0)">
-    <!-- Cañería vertical -->
-    <rect x="-20" y="0" width="40" height="365" fill="url(#hierro)" stroke="#0e0c0b" stroke-width="3"/>
-    <rect x="-28" y="120" width="56" height="18" rx="3" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
-    <rect x="-28" y="285" width="56" height="18" rx="3" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
-    <circle cx="0" cy="345" r="34" fill="url(#hierro)" stroke="#0e0c0b" stroke-width="3"/>
-    <circle cx="0" cy="345" r="22" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+  <!-- Ground / runway strip -->
+  <path d="M0 700 L1600 700 L1600 900 L0 900 Z" fill="#141816"/>
+  <path d="M0 700 L1600 700" stroke="#6f7f5f" stroke-width="2" opacity="0.5"/>
+  <g stroke="#c89b3c" stroke-width="3" opacity="0.35" stroke-dasharray="30 24">
+    <path d="M200 790 L1500 790"/>
+  </g>
+  <g fill="#1e2420" stroke="#3d4738" stroke-width="1">
+    <rect x="0" y="760" width="1600" height="140" fill="#121614"/>
+  </g>
 
-    <!-- Cuerpo del grifo -->
-    <path d="M-52 345 L52 345 L52 442 L-52 442 Z" fill="url(#hierro)" stroke="#0c0a09" stroke-width="4"/>
-    <rect x="-58" y="338" width="116" height="18" rx="4" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
-    <rect x="-38" y="438" width="76" height="20" rx="4" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
-    <!-- Pico -->
-    <path d="M-16 458 L16 458 L12 520 L-12 520 Z" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
-
-    <!-- Mango forjado con hacha/runa -->
-    <g transform="translate(0 250)">
-      <rect x="-12" y="-150" width="24" height="170" rx="6" fill="url(#hierro)" stroke="#0b0908" stroke-width="3"/>
-      <path d="M-12 -110 L12 -110" stroke="#a96b30" stroke-width="3"/>
-      <path d="M-12 -92 L12 -92" stroke="#a96b30" stroke-width="3"/>
-      <path d="M0 -250 L58 -205 L34 -130 L0 -155 L-34 -130 L-58 -205 Z"
-            fill="url(#hierro)" stroke="#0b0908" stroke-width="4"/>
-      <path d="M0 -232 L38 -198 L22 -148 L0 -168 L-22 -148 L-38 -198 Z"
-            fill="none" stroke="#c47a2c" stroke-width="2.5"/>
-      <circle cx="0" cy="-192" r="10" fill="url(#laton)" stroke="#3a230e" stroke-width="2"/>
+  <!-- Instrument panel (left mid) -->
+  <g transform="translate(120 430)" opacity="0.9">
+    <rect x="0" y="0" width="280" height="170" rx="6" fill="#1b211c" stroke="#6f7f5f" stroke-width="2"/>
+    <rect x="10" y="10" width="260" height="150" rx="3" fill="none" stroke="#4a5646" stroke-width="1"/>
+    <circle cx="80" cy="85" r="46" fill="#121614" stroke="#8a8f86" stroke-width="2"/>
+    <circle cx="80" cy="85" r="38" fill="none" stroke="#6f7f5f" stroke-width="1"/>
+    <path d="M80 55 L80 85 L105 100" stroke="#c89b3c" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="80" cy="85" r="4" fill="#c89b3c"/>
+    <g stroke="#a8b29a" stroke-width="1.5">
+      <path d="M80 45 L80 52 M120 85 L113 85 M80 125 L80 118 M40 85 L47 85"/>
     </g>
-    <!-- Remaches -->
-    <g fill="#c79a58"><circle cx="-38" cy="390" r="4"/><circle cx="38" cy="390" r="4"/></g>
-  </g>
-
-  <!-- Chorro de cerveza -->
-  <path d="M1180 520 C1178 580 1176 610 1178 655 L1202 655 C1204 610 1202 580 1200 520 Z"
-        fill="url(#cerveza)" opacity="0.95"/>
-
-  <!-- Jarra de cerveza -->
-  <g transform="translate(1060 620)">
-    <!-- Asa -->
-    <path d="M175 45 C240 35 245 170 175 180" fill="none" stroke="url(#laton)" stroke-width="20" stroke-linecap="round"/>
-    <path d="M175 45 C240 35 245 170 175 180" fill="none" stroke="#3a230e" stroke-width="2"/>
-    <!-- Cuerpo -->
-    <path d="M12 30 L180 30 L168 218 Q96 232 24 218 Z" fill="url(#cerveza)" stroke="#120a06" stroke-width="5"/>
-    <!-- Facets / muescas -->
-    <g stroke="#e8a84d" stroke-opacity="0.22" stroke-width="2">
-      <path d="M40 55 L48 210"/><path d="M72 55 L76 215"/><path d="M104 55 L104 216"/><path d="M136 55 L132 215"/>
+    <circle cx="190" cy="70" r="30" fill="#121614" stroke="#8a8f86" stroke-width="2"/>
+    <path d="M190 52 L190 70 L205 78" stroke="#9db08a" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="190" cy="70" r="3" fill="#9db08a"/>
+    <rect x="155" y="115" width="90" height="34" rx="3" fill="#101311" stroke="#55634a" stroke-width="1"/>
+    <text x="200" y="137" font-family="monospace" font-size="16" fill="#9db08a" text-anchor="middle">ALT 2400</text>
+    <g fill="#7a8476" opacity="0.7">
+      <circle cx="12" cy="12" r="2.5"/><circle cx="268" cy="12" r="2.5"/><circle cx="12" cy="158" r="2.5"/><circle cx="268" cy="158" r="2.5"/>
     </g>
-    <!-- Espuma -->
-    <path d="M8 32 Q30 0 55 22 Q78 -8 105 18 Q132 -6 155 20 Q182 2 184 34 Q150 52 96 50 Q42 52 8 32 Z"
-          fill="url(#espuma)" stroke="#9b7645" stroke-width="2"/>
-    <circle cx="48" cy="18" r="8" fill="#fff6e2" opacity="0.8"/>
-    <circle cx="112" cy="12" r="10" fill="#fff6e2" opacity="0.7"/>
-    <!-- Aro inferior -->
-    <path d="M24 212 Q96 228 168 212" fill="none" stroke="url(#laton)" stroke-width="8"/>
-    <!-- Emblema en la jarra -->
-    <path d="M96 100 L108 132 L140 132 L114 152 L124 184 L96 164 L68 184 L78 152 L52 132 L84 132 Z"
-          fill="none" stroke="#e6b56a" stroke-width="2.5" opacity="0.7"/>
   </g>
 
-  <!-- Barra de madera -->
-  <path d="M0 780 L1600 780 L1600 900 L0 900 Z" fill="url(#madera)"/>
-  <path d="M0 780 L1600 780" stroke="#a96b30" stroke-width="4" opacity="0.8"/>
-  <g stroke="#0f0906" stroke-width="2" opacity="0.7">
-    <path d="M0 830 L1600 830"/><path d="M0 875 L1600 875"/>
-  </g>
-  <g fill="#7a5a34" opacity="0.8">
-    <circle cx="140" cy="805" r="4"/><circle cx="540" cy="805" r="4"/><circle cx="940" cy="805" r="4"/><circle cx="1340" cy="805" r="4"/>
-  </g>
-
-  <!-- Chispas y brasas flotantes -->
-  <g fill="#ffb45c" opacity="0.85">
-    <circle cx="860" cy="520" r="2.5"/><circle cx="910" cy="430" r="2"/><circle cx="1010" cy="360" r="3"/>
-    <circle cx="1330" cy="300" r="2"/><circle cx="1390" cy="470" r="2.5"/><circle cx="1510" cy="560" r="2"/>
-    <circle cx="790" cy="610" r="2"/><circle cx="1250" cy="680" r="3"/><circle cx="1100" cy="590" r="2"/>
+  <!-- Mug/beer hint on crate (right foreground) -->
+  <g transform="translate(1260 640)">
+    <rect x="-40" y="60" width="220" height="90" rx="3" fill="#2a2418" stroke="#5a4a32" stroke-width="2"/>
+    <path d="M-40 60 L180 60" stroke="#7a6545" stroke-width="1"/>
+    <g stroke="#3d3324" stroke-width="1"><path d="M0 60 L0 150 M50 60 L50 150 M100 60 L100 150 M150 60 L150 150"/></g>
+    <!-- mug -->
+    <path d="M70 70 L150 70 L142 150 Q110 160 78 150 Z" fill="#7a4a1a" stroke="#2a1a0d" stroke-width="3"/>
+    <path d="M150 85 C185 82 188 130 148 135" fill="none" stroke="#8a6a3a" stroke-width="8"/>
+    <path d="M68 72 Q90 50 110 68 Q130 52 152 72 Q125 82 110 80 Q90 84 68 72 Z" fill="#e8dcc0" stroke="#b8a87a"/>
+    <path d="M95 95 L105 118 L128 118 L110 132 L116 154 L95 140 L74 154 L80 132 L62 118 L85 118 Z" fill="none" stroke="#d4a24a" stroke-width="1.8" opacity="0.8"/>
   </g>
 
-  <!-- Textura de grano global -->
-  <rect width="1600" height="900" fill="#000" opacity="0.06" filter="url(#grano)"/>
-  <!-- Sombra izquierda para legibilidad del título -->
-  <rect width="950" height="900" fill="url(#fondo)" opacity="0.35"/>
+  <!-- Decorative rivet strips -->
+  <g fill="#8a9485" opacity="0.35">
+    <circle cx="30" cy="30" r="3"/><circle cx="1570" cy="30" r="3"/><circle cx="30" cy="870" r="3"/><circle cx="1570" cy="870" r="3"/>
+    <circle cx="30" cy="450" r="2"/><circle cx="1570" cy="450" r="2"/>
+  </g>
+  <path d="M20 20 L1580 20 L1580 880 L20 880 Z" fill="none" stroke="#6f7f5f" stroke-width="1" opacity="0.25"/>
+  <path d="M28 28 L1572 28 L1572 872 L28 872 Z" fill="none" stroke="#6f7f5f" stroke-width="0.5" opacity="0.15"/>
+
+  <!-- Stencil label -->
+  <g transform="translate(1180 250)" opacity="0.55">
+    <rect x="0" y="0" width="210" height="44" rx="2" fill="none" stroke="#9aa594" stroke-width="1.5"/>
+    <text x="105" y="29" font-family="monospace" font-size="20" fill="#c8d2be" text-anchor="middle" letter-spacing="6">BB-1944</text>
+  </g>
+
+  <!-- Film grain / vignette -->
+  <rect width="1600" height="900" fill="url(#vign)"/>
+  <rect width="1600" height="900" fill="#7a8a70" opacity="0.04" filter="url(#grain)"/>
 </svg>

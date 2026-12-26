@@ -1,9 +1,12 @@
 # Burzum Beer GastroPub
 
-Sistema de gestión para el GastroPub **Burzum Beer**: catálogo y pedidos de clientes, reservas con aprobación, comandas de sala, inventario y cuentas del personal, con identidad visual de metal, cerveza artesanal y fuego.
+Sistema de gestión para el GastroPub **Burzum Beer**: catálogo y pedidos de clientes, reservas con aprobación, comandas de sala, inventario y cuentas del personal.
+
+Identidad visual renovada: **hangar de aviación de la Segunda Guerra Mundial** — gris acero, verde oliva militar antiguo y ámbar de instrumentación, con texturas metálicas, remaches, animaciones de navegación y microinteracciones táctiles.
 
 - **Backend (API REST)**: FastAPI + SQLAlchemy 2 + SQLite (persistencia real y migración automática).
-- **Frontend web**: HTML5, CSS3 y JavaScript (Vanilla), con ilustración original en `frontend/assets/hero-burzum.svg`.
+- **Frontend web**: HTML5, CSS3 y JavaScript (Vanilla), sin dependencias de build. Assets propios en SVG: `frontend/assets/hero-burzum.svg` (escena de hangar y avión), `insignia.svg`, `texture-noise.svg` y `divider-rivets.svg`.
+- **Interfaz**: reveal-on-scroll con `IntersectionObserver`, scroll-spy, barra de progreso, estados de carga en botones, modales animados y soporte de `prefers-reduced-motion`.
 - **CLI legado (compatible)**: `main.py` usa la misma base de datos SQLite y conserva su funcionamiento.
 
 ## Estructura del proyecto
@@ -34,10 +37,14 @@ Burzum_Beer_Python/
 │   ├── requirements.txt
 │   └── burzum_beer.db        # Se crea/actualiza automáticamente al iniciar
 ├── frontend/
-│   ├── index.html
-│   ├── styles.css
-│   ├── script.js             # Consume http://localhost:8000/api
-│   └── assets/hero-burzum.svg
+│   ├── index.html            # Estructura semántica + capas visuales del hangar
+│   ├── styles.css            # Tema WWII (oliva/acero/ámbar), animaciones y responsive
+│   ├── script.js             # Consume /api + UI/motion (reveal, scrollspy, modales)
+│   └── assets/
+│       ├── hero-burzum.svg   # Arte principal: hangar, avión, instrumentos
+│       ├── insignia.svg      # Escudo de escuadrón
+│       ├── texture-noise.svg # Grano metálico en tesela
+│       └── divider-rivets.svg# Separador remachado de secciones
 ├── main.py                   # CLI (misma BD que la API)
 ├── entidades.py              # Entidades de dominio (usadas por el CLI)
 ├── gestores.py               # Adaptador CLI -> capa SQLAlchemy

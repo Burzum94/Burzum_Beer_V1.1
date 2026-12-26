@@ -81,6 +81,20 @@ function setFeedback(el, mensaje, tipo = "") {
   el.className = `feedback ${tipo}`.trim();
 }
 
+
+function setButtonBusy(btn, busy, label) {
+  if (!btn) return;
+  if (busy) {
+    btn.dataset.originalLabel = btn.textContent;
+    if (label) btn.textContent = label;
+    btn.classList.add("is-loading");
+    btn.disabled = true;
+  } else {
+    btn.classList.remove("is-loading");
+    btn.disabled = false;
+    if (btn.dataset.originalLabel) btn.textContent = btn.dataset.originalLabel;
+  }
+}
 function toast(mensaje, tipo = "") {
   const contenedor = $("toasts");
   const el = document.createElement("div");
@@ -95,6 +109,7 @@ function abrirModal(id) {
   if (!el) return;
   el.classList.add("is-open");
   el.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
 }
 
 function cerrarModal(id) {
@@ -102,6 +117,9 @@ function cerrarModal(id) {
   if (!el) return;
   el.classList.remove("is-open");
   el.setAttribute("aria-hidden", "true");
+  if (!document.querySelector(".modal.is-open")) {
+    document.body.classList.remove("modal-open");
+  }
 }
 
 function mostrarConfirmacion(titulo, texto, consulta = null) {
@@ -187,7 +205,15 @@ function itemsCarrito() {
 function renderCarrito() {
   const items = itemsCarrito();
   const totalUnidades = items.reduce((acc, i) => acc + i.cantidad, 0);
-  $("carrito-contador").textContent = totalUnidades;
+  const contador = $("carrito-contador");
+  if (contador.textContent !== String(totalUnidades)) {
+    contador.textContent = totalUnidades;
+    contador.classList.remove("bump");
+    void contador.offsetWidth;
+    contador.classList.add("bump");
+  } else {
+    contador.textContent = totalUnidades;
+  }
 
   const contenedor = $("carrito-items");
   if (!items.length) {
@@ -344,6 +370,7 @@ function renderProductos() {
           </div>` : ""}
       </article>`;
   }).join("");
+  revelarContenedor(grid);
 }
 
 function configurarFiltros() {
@@ -386,6 +413,7 @@ async function enviarPedidoCliente() {
     setFeedback($("carrito-feedback"), "Agrega al menos un producto a tu carrito.", "feedback--error");
     return;
   }
+  const btn = $("btn-enviar-pedido");
   const mesa = $("pedido-mesa").value;
   const payload = {
     items,
@@ -394,6 +422,7 @@ async function enviarPedidoCliente() {
     notas: $("pedido-notas").value.trim() || null,
   };
   try {
+    setButtonBusy(btn, true);
     const pedido = await apiFetch("/pedidos-cliente", {
       method: "POST",
       body: JSON.stringify(payload),
@@ -411,6 +440,8 @@ async function enviarPedidoCliente() {
   } catch (error) {
     setFeedback($("carrito-feedback"), error.message, "feedback--error");
     toast(error.message, "error");
+  } finally {
+    setButtonBusy(btn, false);
   }
 }
 
@@ -543,6 +574,7 @@ function renderPedidosCliente(pedidos) {
         ${acciones ? `<div class="action-row">${acciones}</div>` : ""}
       </div>`;
   }).join("");
+  revelarContenedor(contenedor);
 }
 
 async function cambiarEstadoPedido(id, estado) {
@@ -582,6 +614,7 @@ function renderMesasGrid() {
       </div>`;
   }).join("");
   renderComandaBox();
+  revelarContenedor(grid);
 }
 
 function obtenerComandaLocal() {
@@ -652,7 +685,9 @@ async function confirmarComandaMesa() {
     return;
   }
   const producto = state.productos.find((p) => p.id_producto === idProducto);
+  const btn = $("btn-confirmar-comanda");
   try {
+    setButtonBusy(btn, true);
     const data = await apiFetch(`/mesas/${mesa.id_mesa}/pedidos`, {
       method: "POST",
       body: JSON.stringify({ id_producto: idProducto, cantidad }),
@@ -664,6 +699,8 @@ async function confirmarComandaMesa() {
   } catch (error) {
     setFeedback($("comanda-feedback"), error.message, "feedback--error");
     toast(error.message, "error");
+  } finally {
+    setButtonBusy(btn, false);
   }
 }
 
@@ -725,6 +762,7 @@ function renderReservasAdmin(reservas) {
         ${acciones}
       </div>`;
   }).join("");
+  revelarContenedor(contenedor);
 }
 
 async function cambiarEstadoReserva(id, estado, motivo = null) {
@@ -839,6 +877,9 @@ function configurarEventos() {
   $("btn-login").addEventListener("click", () => {
     setFeedback($("login-feedback"), "");
     abrirModal("modal-login");
+    const nav = $("nav-publica"); const toggle = $("nav-toggle");
+    if (nav) nav.classList.remove("is-open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
   });
   $("btn-logout").addEventListener("click", cerrarSesion);
   $("login-form").addEventListener("submit", (e) => {
@@ -860,7 +901,13 @@ function configurarEventos() {
     agregarAlCarrito(id, cantidad);
     toast("Producto agregado al carrito.", "ok");
   });
-  $("btn-abrir-carrito").addEventListener("click", () => { renderCarrito(); abrirModal("modal-carrito"); });
+  $("btn-abrir-carrito").addEventListener("click", () => {
+    renderCarrito();
+    abrirModal("modal-carrito");
+    const nav = $("nav-publica"); const toggle = $("nav-toggle");
+    if (nav) nav.classList.remove("is-open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  });
   $("btn-vaciar-carrito").addEventListener("click", vaciarCarrito);
   $("btn-enviar-pedido").addEventListener("click", enviarPedidoCliente);
   $("carrito-items").addEventListener("click", (e) => {
@@ -936,6 +983,80 @@ function configurarEventos() {
   $("usuario-form").addEventListener("submit", crearUsuario);
 }
 
+
+
+// ---------------------------------------------------------------------------
+// UI / Motion: reveal, scrollspy, progress, mobile nav
+// ---------------------------------------------------------------------------
+
+function configurarUI() {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const toggle = $("nav-toggle");
+  const nav = $("nav-publica");
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("a[href^='#']").forEach((a) => {
+      a.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  const bar = $("scroll-progress");
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    if (bar) bar.style.width = pct + "%";
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const links = Array.from(document.querySelectorAll(".nav-link[data-nav]"));
+  const sections = links.map((l) => document.getElementById(l.dataset.nav)).filter(Boolean);
+  if (links.length && sections.length) {
+    const spy = () => {
+      let current = "";
+      const offset = 140;
+      sections.forEach((sec) => {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= offset && r.bottom > offset) current = sec.id;
+      });
+      links.forEach((l) => l.classList.toggle("is-active", l.dataset.nav === current));
+    };
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  }
+
+  const revealEls = document.querySelectorAll(".reveal");
+  if (reduce) {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  } else if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+}
+
+function revelarContenedor(contenedor) {
+  if (!contenedor) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  contenedor.classList.add("reveal-stagger");
+  requestAnimationFrame(() => contenedor.classList.add("is-visible"));
+}
 // ---------------------------------------------------------------------------
 // Inicio
 // ---------------------------------------------------------------------------
@@ -954,6 +1075,7 @@ async function inicializar() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  configurarUI();
   configurarFiltros();
   configurarPestanas();
   configurarEventos();

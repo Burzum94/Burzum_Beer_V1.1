@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <pattern id="n" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="0.8" fill="#fff" opacity="0.08"/>
+      <circle cx="25" cy="18" r="0.6" fill="#fff" opacity="0.05"/>
+      <circle cx="60" cy="40" r="0.9" fill="#fff" opacity="0.06"/>
+      <circle cx="45" cy="65" r="0.7" fill="#000" opacity="0.12"/>
+      <circle cx="12" cy="55" r="0.7" fill="#000" opacity="0.1"/>
+      <path d="M0 20 L80 20 M0 60 L80 60" stroke="#fff" stroke-width="0.3" opacity="0.025"/>
+    </pattern>
+  </defs>
+  <rect width="160" height="160" fill="#7a8a70" opacity="0.08"/>
+  <rect width="160" height="160" fill="url(#n)"/>
+</svg>
